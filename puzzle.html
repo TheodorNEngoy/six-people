@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Choose who knows you in a room of 27. Can you avoid creating a group of six who each know the same number of the other five?"><title>You're guest 28 · Six people</title>
+<style>
+:root{font:17px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--bg:#f6f4ec;--ink:#142c30;--deep:#11363c;--green:#106457;--lime:#d5f3ad;--gold:#f9c266;--stroke:#c7d2c9;--white:#fffefa;--muted:#45625e;--radius:19px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+main{max-width:1040px;margin:auto;padding:25px 28px 32px}
+header,footer,.bar,.navigator,.total,.label,.small-actions,.tabs,.mainline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font-size:.8rem;border-bottom:1px solid var(--stroke);padding-bottom:12px;letter-spacing:.01em}
+.mark{display:flex;align-items:center;gap:9px;font-weight:740;white-space:nowrap}.mark svg{width:31px;height:31px;display:block}
+.eyebrow,.tag{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750}
+.eyebrow{color:var(--green)}.intro{max-width:840px}
+h1{font:normal clamp(2.6rem,6vw,4.35rem)/1 Georgia,serif;letter-spacing:-.052em;margin:26px 0 12px}
+.intro p{font-size:clamp(1rem,2.1vw,1.14rem);margin:0 0 23px;line-height:1.4}
+strong{font-weight:710}
+h2,h3,p{margin:0}h2{font-size:1.26rem;line-height:1.16;letter-spacing:-.035em}h3{font-size:.97rem}
+button,select{font:inherit;font-size:.87rem;font-weight:625;color:var(--ink);border:1px solid var(--stroke);border-radius:10px;background:var(--white);cursor:pointer;line-height:1.15;min-height:44px;padding:8px 12px;touch-action:manipulation}
+button:hover,select:hover{border-color:var(--green);background:#e9f4ed}button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #ca5516;outline-offset:3px}
+.play{display:grid;grid-template-columns:1.13fr 1fr;gap:17px;align-items:stretch}
+.controls,.group{padding:24px;border-radius:var(--radius);min-width:0}
+.controls{background:var(--white);border:1px solid var(--stroke)}
+.controls>p,.counttext{font-size:.9rem;color:var(--muted);margin:6px 0 15px}
+.guests{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.guest{position:relative;background:#f5f6f1;min-height:46px;font-size:1rem;font-variant-numeric:tabular-nums;padding:4px 1px;transition:background .1s}
+.guest[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}
+.guest[aria-pressed=true]::after{content:"";position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--lime)}
+.guest.selected{box-shadow:inset 0 0 0 2px #f1ae44}
+.counttext{grid-column:3/-1;margin:0;align-self:center;padding-left:5px;font-size:.83rem;line-height:1.3}
+.small-actions{margin-top:15px;gap:7px;flex-wrap:wrap}
+.small-actions button{flex:1;padding:6px 9px;white-space:nowrap;font-size:.82rem}
+#best{background:var(--lime);border-color:#a3c788}#best:hover{background:#c2e88f}
+.group{color:var(--white);background:var(--deep);display:flex;flex-direction:column;position:relative}
+.total{justify-content:flex-start;gap:14px;padding-bottom:14px;border-bottom:1px solid #416164}
+#total{font:normal clamp(3.4rem,6.4vw,4.4rem)/.92 Georgia,serif;letter-spacing:-.06em;color:var(--lime);font-variant-numeric:tabular-nums}
+.total span{display:block;font-size:1.08rem;line-height:1.2;font-weight:650}
+.total #before{font-size:.84rem;color:#c2dcdb;font-weight:450;margin-top:5px}
+#result{min-height:1.3em;text-align:center;font-size:.98rem;font-weight:625;line-height:1.25}
+#drawing{width:100%;display:block;height:240px;margin:auto}
+#explain{font-size:.82rem;line-height:1.35;text-align:center;color:#c2dcdb;margin:5px 0 11px}
+.navigator button{background:#20464b;border-color:#54777a;color:var(--white);font-size:1.35rem;padding:2px 13px;min-width:48px}
+.navigator button:hover{background:#396167}.navigator{gap:5px}.navigator span{font-size:.88rem;font-variant-numeric:tabular-nums}
+.outcome{display:none}
+.extra{margin:18px 0;border:1px solid var(--stroke);border-radius:14px;background:var(--white)}
+summary{padding:15px 19px;cursor:pointer;font-weight:680}
+details[open] summary{border-bottom:1px solid var(--stroke)}
+.info{padding:18px 19px;font-size:.91rem;line-height:1.53}
+.info p+p,.info h3,.info .bar{margin-top:14px}
+.info h3+p{margin-top:4px}
+.info .bar{flex-wrap:wrap;justify-content:flex-start}
+select{min-width:145px;max-width:100%;font-size:.95rem}
+footer{font-size:.76rem;line-height:1.45;color:var(--muted);align-items:flex-start;flex-wrap:wrap}
+a{color:var(--green);text-underline-offset:3px}a:hover{color:#7b3b08}
+.wide{white-space:nowrap}
+.award{color:var(--gold)}
+@media(max-width:850px){main{padding:20px 17px}.play{gap:11px}.controls,.group{padding:17px}#drawing{height:216px}.small-actions button{padding:6px;font-size:.78rem}.guest[aria-pressed=true]::after{right:4px;top:4px;width:5px;height:5px}}
+@media(max-width:696px){
+main{max-width:540px;padding:14px 14px 23px}header{padding-bottom:9px}.mark svg{width:25px;height:25px}.eyebrow{font-size:.61rem}h1{margin:19px 0 10px;font-size:clamp(2.15rem,9.5vw,3rem)}.intro p{margin-bottom:15px;font-size:.97rem}.play{display:flex;flex-direction:column;gap:12px}.controls,.group{padding:16px}.controls h2{font-size:1.1rem}.controls>p{font-size:.83rem;margin:6px 0 12px}.guests{gap:6px}.guest{font-size:.91rem;min-height:44px}.counttext{font-size:.79rem}.small-actions{gap:5px;margin-top:11px}.small-actions button{font-size:.8rem;padding:6px 7px}.group .total{display:none}#drawing{height:215px;margin:0 0 8px}.outcome{position:sticky;top:5px;z-index:2;display:flex;align-items:center;gap:15px;border-radius:14px;background:var(--deep);color:var(--white);padding:10px 16px;margin:0 0 12px}.outcome b{font:normal 2.25rem/1.03 Georgia,serif;letter-spacing:-.04em;color:var(--lime)}.outcome p{font-size:.94rem;line-height:1.22;font-weight:650}.outcome small{display:block;font-weight:450;font-size:.78rem;color:#c2dcdb;margin-top:3px}.extra{margin:12px 0}summary{font-size:.94rem;padding:14px}.info{padding:14px;font-size:.9rem}footer{gap:6px}.group{scroll-margin-top:85px}.guest{scroll-margin-top:86px}.navigator span{font-size:.82rem}
+}
+@media(max-width:380px){main{padding-inline:10px}.controls,.group{padding:12px}.guests{gap:5px}.guest{min-height:43px}.small-actions button{padding-inline:5px;font-size:.74rem}.mark{font-size:.74rem}.eyebrow{font-size:.54rem}.outcome{gap:12px;padding-inline:13px}.counttext{font-size:.76rem}.outcome p{font-size:.86rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 34 12V28L20 36 6 28V12Z" stroke="#106457" stroke-width="2.5" fill="none"/><g fill="#106457"><circle cx="20" cy="4" r="4"/><circle cx="34" cy="12" r="4"/><circle cx="34" cy="28" r="4"/><circle cx="20" cy="36" r="4"/><circle cx="6" cy="28" r="4"/><circle cx="6" cy="12" r="4"/></g></svg>Six people</span><a class="eyebrow" href="index.html">Are 42 enough?</a></header>
+<div class="intro">
+<h1>You’re guest 28.</h1>
+<p>In this room of 27, you can’t find six people who each know the same number of the other five. <strong>Then you walk in.</strong> Choose who knows you. How few groups of six can you create?</p>
+</div>
+<div class="outcome" aria-hidden="true"><b id="smallTotal">–</b><p>groups of six now<small id="smallBefore">Before you arrived, there were 0.</small></p></div>
+<noscript>This puzzle needs JavaScript. The research note and the checker work separately.</noscript>
+<div class="play">
+<section class="controls" aria-labelledby="whom">
+<h2 id="whom">Who knows you?</h2>
+<p>Tap a number to change a connection. Knowing someone goes both ways.</p>
+<div class="guests" id="guests" role="group" aria-label="Connections between you and guests 1 to 27"></div>
+<div class="small-actions"><button id="clear">Nobody</button><button id="mix">Shuffle</button><button id="best">Show minimum</button></div>
+</section>
+<section class="group" aria-label="Result">
+<div class="total"><b id="total">–</b><div><span>groups of six now</span><span id="before">Before you arrived, there were 0.</span></div></div>
+<svg id="drawing" viewBox="0 0 310 242" role="img" aria-label="Selected six people"></svg>
+<p id="result"></p><p id="explain">A line means two people know each other.</p>
+<div class="navigator"><button id="prev" aria-label="Previous group">←</button><span id="which" aria-live="polite"></span><button id="next" aria-label="Next group">→</button></div>
+</section>
+</div>
+<details class="extra" id="about"><summary>How the room works</summary><div class="info">
+<p>Green buttons show who knows you. The five numbered guests outlined in gold are in the group shown with you. Everyone else is ignored when counting this group’s connections. Even six strangers qualify. Each knows zero of the other five.</p>
+<div class="bar"><label for="room"><strong>Try another room</strong></label><select id="room"></select></div>
+<h3 id="roomName">The seating plan</h3>
+<p>Picture five tables in a ring. Guests 1–5 sit in order at the first table, 6–10 at the next, and so on through guest 25. Within a table, each person knows the two people beside them. They also know everyone at both neighbouring tables. They know nobody at the other two tables.</p>
+<p id="special"></p>
+<h3>What can we conclude?</h3>
+<p id="floor"></p><p>These are 16 particular rooms. Whether <em>every</em> room of 28 people has at least one such group remains an open question in this work.</p>
+<h3>How the count works</h3>
+<p>All new groups must contain you, so we check each of the 80,730 ways to choose the other five. For each choice we work out which connections to you would make all six counts equal. Changing a button counts how many choices match.</p>
+<p>The 27-person examples are from <a href="https://arxiv.org/abs/2604.08215" rel="noopener noreferrer">Dyson and McKay</a>. The minimum counts are a proposed result for review. You can verify them with the separate C program.</p>
+</div></details>
+<nav style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 18px;font-size:.9rem;font-weight:625" aria-label="Papers and code"><a href="six.pdf">Why 42 people suffice</a><a href="guest-note.pdf">The 28th guest</a><a href="https://github.com/TheodorNEngoy/six-people">Code and checks</a></nav><footer><span>Developed with OpenAI Codex for Theodor Engøy · December 2026</span><span>Runs on your device. No sign-in needed.</span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const configurations=[[0,0,67114149],[5,0,67114144],[0,3,75472895],[5,3,67114144],[5,17,67114144],[5,24,67114144],[5,96,5280],[5,3072,5280]];
+const people=Array.from({length:27},(_,i)=>i);
+const cases=[2,3,0,1,4,5,6,7,8,9,10,11,12,13,14,15];
+const bit=i=>1<<i;
+const list=m=>people.filter(i=>m&bit(i));
+const names=m=>list(m).map(i=>i+1).join(' and ');
+const pc=a=>{let k=0;while(a){a&=a-1;k++;}return k;};
+const beside=(i,j)=>Math.abs(i-j)===1||Math.abs(i-j)===4;
+const linked=(a,b)=>a<b?linked(b,a):a===b?false:
+ a===26?(b===25?!!(room%2):!(missing&bit(b))):a===25?!!(sparse&bit(b)):
+ (Math.floor(a/5)===Math.floor(b/5)?beside(a%5,b%5):beside(Math.floor(a/5),Math.floor(b/5)));
+let room=2, sparse,missing,winner,graph,tests,choices,idx,mask=67114146;
+const buttons=people.map(i=>{
+ const b=document.createElement('button');b.textContent=i+1;b.className='guest';b.setAttribute('aria-label','Guest '+(i+1));
+ b.onclick=()=>{mask^=bit(i);update();};el('guests').appendChild(b);return b;
+});
+const summary=document.createElement('span');summary.className='counttext';summary.id='knows';el('guests').appendChild(summary);
+for(const [j,n] of cases.entries()){
+ const o=document.createElement('option');o.textContent='Room '+(j+1)+' of 16';o.value=n;el('room').appendChild(o);
+}
+function start(n){
+ room=n;[sparse,missing,winner]=configurations[room>>1];
+ graph=people.map(i=>people.reduce((m,j)=>m|(linked(i,j)?bit(j):0),0));
+ tests=[];let total=0;
+ for(let a=0;a<23;a++)for(let b=a+1;b<24;b++)for(let c=b+1;c<25;c++)
+ for(let d=c+1;d<26;d++)for(let e=d+1;e<27;e++){
+   total++;
+   const S=bit(a)|bit(b)|bit(c)|bit(d)|bit(e),v=[a,b,c,d,e];
+   const deg=v.map(i=>pc(graph[i]&S));
+   const target=(deg[0]+deg[1]+deg[2]+deg[3]+deg[4])/4;
+   if(!Number.isInteger(target)||deg.some(z=>z!==target&&z!==target-1))continue;
+   const need=v.reduce((m,i,j)=>m|(deg[j]===target-1?bit(i):0),0);
+   if(pc(need)!==target)throw Error('Degree mismatch');
+   tests.push([S,need,target]);
+ }
+ if(total!==80730)throw Error('Count mismatch');
+ const a=sparse?'knows only '+names(sparse):'knows nobody',b=missing?' except '+names(missing):'';
+ el('special').textContent='Among guests 1–25, guest 26 '+a+' and guest 27 knows everyone'+b+'. Guests 26 and 27 '+((room%2)?'know each other.':'do not know each other.');
+ el('roomName').textContent='Room '+(cases.indexOf(room)+1)+' · The seating plan';
+ el('floor').textContent='There are 134,217,728 ways to choose your connections. In this room the minimum is '+(room<2?60:46)+' groups. Across the 16 rooms, two have a minimum of 60 and the other 14 have a minimum of 46.';
+ update();
+}
+function update(){
+ const priority=[4,2,0,1,3,5];
+ choices=tests.filter(([S,T])=>(mask&S)===T).sort((a,b)=>priority[a[2]]-priority[b[2]]);
+ idx=0;
+ if(!choices.length)throw Error('Missing group');
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(!!(mask&bit(i)))));
+ summary.textContent='You know '+pc(mask)+' of 27.';
+ for(const id of ['total','smallTotal'])el(id).textContent=choices.length;
+ for(const id of ['before','smallBefore']){
+   const achieved=choices.length===(room<2?60:46);
+   el(id).textContent=achieved?'You found the minimum.':'Before you arrived, there were 0.';
+   el(id).classList.toggle('award',achieved);
+ }
+ show();
+}
+function show(){
+ const [S,T,k]=choices[idx];
+ const v=list(S);
+ buttons.forEach((b,i)=>b.classList.toggle('selected',!!(S&bit(i))));
+ const touch=(i,j)=>i===27?!!(mask&bit(j)):j===27?!!(mask&bit(i)):!!(graph[i]&bit(j));
+ let order=null,best=Infinity;
+ function arrange(prefix,rest){
+    if(!rest.length){
+       let score=0;
+       for(let i=0;i<6;i++)for(let j=0;j<i;j++)if(touch(prefix[i],prefix[j]))score+=Math.min(i-j,6+j-i)**2;
+       if(score<best){best=score;order=prefix;}
+       return;
+    }
+    rest.forEach((z,i)=>arrange(prefix.concat(z),rest.filter((_,j)=>j!==i)));
+ }
+ arrange([27],v);
+ const xy=order.map((_,i)=>[155+108*Math.sin(i*Math.PI/3),121-94*Math.cos(i*Math.PI/3)]);
+ const label=i=>i===27?'You':String(i+1);
+ const edges=[],nodes=[],lines=[];
+ for(const [i,x] of order.entries()){
+   const [a,b]=xy[i];
+   const neighbours=order.filter(y=>y!==x&&touch(x,y));
+   if(neighbours.length!==k)throw Error('Displayed degree is wrong');
+   for(let j=0;j<i;j++)if(touch(x,order[j])){
+     const [c,d]=xy[j];edges.push('<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+(j===0?'#f9c266':'#88bbb9')+'" stroke-width="2.7"/>');
+   }
+   lines.push(label(x)+(neighbours.length?' linked to '+neighbours.map(label).join(', '):' has no links'));
+   nodes.push('<circle cx="'+a+'" cy="'+b+'" r="'+(i===0?25:21.5)+'" fill="'+(i===0?'#f9c266':'#f4f4ec')+'"/><text x="'+a+'" y="'+(b+6)+'" fill="#11363c" font-size="18" font-weight="700" text-anchor="middle">'+label(x)+'</text>');
+ }
+ el('drawing').innerHTML=edges.join('')+nodes.join('');
+ el('drawing').setAttribute('aria-label',lines.join('. ')+'.');
+ el('result').textContent=k===0?'All six are strangers.':k===5?'All six know each other.':'Each knows '+k+(k===1?' other person.':' other people.');
+ el('explain').textContent=k===0?'Zero is an equal count, too.':'A line means two people know each other.';
+ el('which').textContent='Group '+(idx+1)+' of '+choices.length;
+}
+el('room').onchange=()=>start(+el('room').value);
+el('prev').onclick=()=>{idx=(idx+choices.length-1)%choices.length;show();};
+el('next').onclick=()=>{idx=(idx+1)%choices.length;show();};
+el('best').onclick=()=>{mask=winner;update();};
+el('clear').onclick=()=>{mask=0;update();};
+el('mix').onclick=()=>{mask=Math.floor(Math.random()*bit(27));update();};
+start(room);
+</script>
+</body></html>

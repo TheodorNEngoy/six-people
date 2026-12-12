@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\title{One more guest, at least 46 groups}
+\author{Prepared with OpenAI Codex for Theodor Eng{\o}y\\[2pt]\small Working manuscript for human verification}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}Among 27 people, no six each know the same number of the other five. Then you arrive. How few such groups can you create?\end{abstract}
+\textbf{Proposed result.} In the 16 examples of Dyson and McKay [1], the minimum number of qualifying groups after your arrival is \textbf{46 in fourteen rooms} and \textbf{60 in the other two}. Every group contains you. The count treats each six-person set once.
+
+The result is specific to those rooms. Whether every graph on 28 vertices has even one regular induced subgraph of order six is a separate question.
+
+\subsection*{The seating plan}
+Seat 25 guests at five tables arranged in a ring. At a table each guest knows just the two beside them. They also know everyone at both neighbouring tables and nobody at the two farther tables. Call this graph $H=C_5[C_5]$.
+
+Guest 26 knows at most two of these 25. Guest 27 knows at least 23. Their own connection is optional. We prove why this structure is forced and then count the groups a new guest creates.
+
+\subsection*{A second result}
+If we can choose \emph{all three} extra guests' connections in advance, the minimum drops to \textbf{36}. Thus the requirement that the first 27 avoid every qualifying group makes a difference.
+
+For independent review. OpenAI Codex developed this argument and the accompanying code for Theodor Eng{\o}y. No claim of priority is made.
+
+\section{What one extra guest can do}
+
+Suppose a graph containing $H$ has no regular induced six-set. Fix one extra guest $x$. Colour each neighbour of $x$ in $H$ red and each non-neighbour blue. Index the tables cyclically modulo five. In table $i$ let $r_i$ be the largest number of mutually nonadjacent red guests and $b_i$ the largest number of mutually adjacent blue guests. Both are at most two.
+
+Complementation exchanges the colours and the roles of $r$ and $b$. Multiplying both the table and seat indices by two modulo five identifies the complement with $H$. This exchanges adjacent and distant tables.
+
+\subsection*{Two local restrictions}
+\textbf{A.} Two nonadjacent blues in table $i$ force $r_{i-1}+r_{i+1}\le2$. Otherwise pick three independent reds from the two neighbouring tables. They and the two blues plus $x$ form a complete bipartite graph $K_{3,3}$. The two neighbouring tables have no edges between them.
+
+\textbf{B.} A blue flanked by two reds in its table forces $r_{i-1}+r_{i+1}\le1$. Otherwise take that triple, two independent reds from the neighbouring tables, and $x$. All six degrees equal four.
+
+In the complement, a red edge gives $b_{i-2}+b_{i+2}\le2$ by A. A red with both of its within-table non-neighbours blue gives $b_{i-2}+b_{i+2}\le1$ by B.
+
+\subsection*{The value one is impossible}
+If $r_i=1$, the reds there form a nonempty clique and at least three seats are blue. The complementary form of B applies. Both distant tables have $b\le1$, hence at most two blues and $r=2$.
+
+Now each neighbour of $i$ lies between tables with red indices one and two. By A its blue seats must form a clique, leaving at least three reds and hence red index two. But table $i$ has two nonadjacent blues and now violates A itself. This excludes $r_i=1$. Complementation excludes $b_i=1$.
+
+Consequently every red or blue index is either zero or two.
+
+\section{Why there are just 16 rooms with this core}
+
+By A, no gap of just one red-free table can separate two tables with red. So if red occurs at two to four tables, it must occur in a run of two or three.
+
+Take either end of a run of two, or the centre of a run of three. Both distant tables are all blue, so the complementary form of A forbids a red edge here. The reds are a nonadjacent pair. The blue between them triggers B, contradicting the red index two at a neighbouring table.
+
+Red therefore occurs at zero, one or five tables. The same holds for blue. If both occur everywhere, A makes every blue set a clique and its complement rule makes every red set independent. These sets could occupy at most four seats at each table.
+
+\subsection*{Two kinds of guest}
+If red occurs at only one table, the complement of A forbids a red edge there. Hence $x$ is either \emph{sparse}, knowing nobody in $H$ or two nonadjacent guests at one table, or \emph{dense}, missing nobody or two adjacent guests at one table.
+
+Two sparse guests leave three or more tables untouched. Choose two nonadjacent untouched tables. If the guests know each other, add an edge from each table to get three disjoint edges. Otherwise add a nonedge from each to get six strangers. This also rules out two dense guests by complementation. Thus $H$ excludes a counterexample on 28.
+
+\subsection*{Counting the cases of order 27}
+The sparse links and dense omissions form two special pairs, each possibly absent. There are three cases with at most one pair, and two with pairs at distinct tables. At one table fix the sparse pair at seats $0,2$. Up to reflection, the dense omissions are $\{0,1\}$, $\{0,4\}$ or $\{3,4\}$. The optional edge between the guests doubles eight cases to 16.
+
+The program tests all $\binom{27}{6}$ subsets in each case. Degrees identify the two extra guests. Core seats at one table differ on two other core links, versus at least ten for distinct tables. This recovers the tables, the ring and each seating cycle, distinguishing the cases.
+
+\section{Counting every possible arrival}
+
+Fix five old vertices $S$. For a regular six-set with the new guest, write $d$ for the common degree. The old edges contribute $2e(S)$ to the degree sum and the new ones contribute $2d$. Hence $2e(S)=4d$. Every old degree in $S$ is $d$ or $d-1$, and the new guest must know exactly those of degree $d-1$. This gives at most one pattern per five-set.
+
+The interactive example uses this rule. The checker instead tries all 32 patterns for every five-set. It counts a match only when all six degrees agree.
+
+\subsection*{Why the search covers every choice}
+Assign the 25 core links one by one. When all five links for a pattern have been assigned, its contribution is fixed. Prune only when the count already exceeds 60. Of $2^{25}$ possibilities, 149,652 survive. For each room try all four settings of the last two links, discarding only counts already worse than the best found. Directly recount each winning example over all six-sets.
+
+With no special pairs the minimum is 60, attained in 1,250 ways in each room. With exactly one pair the minimum is 46, attained in 50 ways. With both pairs it is 46, attained in 100 ways. These counts distinguish all 27 seats.
+
+For example, number guests from 1 around each table in turn. Let guest 26 know just 1 and 3, and guest 27 know all of 1 through 25. Keep 26 and 27 apart. Knowing just 6, 8, 11, 13 and 27 gives guest 28 exactly 46 groups.
+
+\subsection*{Choosing three extra guests freely}
+After complementation if needed, two of the three have at most 12 links each into $H$. Count only groups using these two or either one alone with core vertices. Try every pair of core masks with repetition and both settings of their mutual edge. Single counts summing above 36 can be discarded. The minimum is 36. It is attained with masks 165 and 168960, no mutual edge and a universal third guest. Bit zero denotes guest 1.
+
+Run \texttt{cc -std=c11 -O3 count.c -o count} and \texttt{./count} in the guest folder. [1] P. W. Dyson and B. D. McKay, \href{https://arxiv.org/abs/2604.08215}{arXiv:2604.08215}, with \href{https://users.cecs.anu.edu.au/~bdm/data/ramsey.html}{the published graphs}. The optional \texttt{identify.py} matches these graphs and their complements to the 16 cases.
+\end{document}

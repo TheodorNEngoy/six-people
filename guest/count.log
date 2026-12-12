@@ -1,0 +1,19 @@
+Covered 33554432 core choices. Kept 149652 with at most 60 groups, including 52 with zero.
+Case 00  minimum 60  ways 1250  witness 67114149
+Case 01  minimum 60  ways 1250  witness 67114149
+Case 10  minimum 46  ways 50  witness 67114144
+Case 11  minimum 46  ways 50  witness 67114144
+Case 20  minimum 46  ways 50  witness 75472895
+Case 21  minimum 46  ways 50  witness 75472895
+Case 30  minimum 46  ways 100  witness 67114144
+Case 31  minimum 46  ways 100  witness 67114144
+Case 40  minimum 46  ways 100  witness 67114144
+Case 41  minimum 46  ways 100  witness 67114144
+Case 50  minimum 46  ways 100  witness 67114144
+Case 51  minimum 46  ways 100  witness 67114144
+Case 60  minimum 46  ways 100  witness 5280
+Case 61  minimum 46  ways 100  witness 5280
+Case 70  minimum 46  ways 100  witness 5280
+Case 71  minimum 46  ways 100  witness 5280
+Two sparse vertices  minimum 36  unordered minimizers 3125  witness 165 168960 0
+PASS. All minima attained and witnesses recounted directly.

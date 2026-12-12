@@ -1,0 +1,10 @@
+Data SHA256 2ab11d9ee25113d8744bce92c74e22be0ed171e99ccdb25c40d8544b8713fede
+Line 1 case 70 complement 61
+Line 2 case 60 complement 71
+Line 3 case 20 complement 11
+Line 4 case 21 complement 10
+Line 5 case 50 complement 51
+Line 6 case 00 complement 01
+Line 7 case 30 complement 41
+Line 8 case 40 complement 31
+PASS. Every listed case occurs exactly once.

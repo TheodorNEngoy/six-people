@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\title{Are 42 people enough?}
+\author{Prepared with OpenAI Codex for Theodor Eng{\o}y\\[2pt]\small Working manuscript for human verification}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}Put 42 people in a room. Can you always pick six so that each knows the same number of the other five? Assume knowing someone is mutual. Count every acquaintance within the six and ignore everyone outside.\end{abstract}
+\textbf{Proposed theorem.} Yes. Every simple graph on 42 vertices has a regular induced subgraph on exactly six vertices. In Ramsey notation, $N_6\le 42$.
+
+For example, if each person knows two others in the group, there are two possibilities. The six can form a single circle or two separate groups of three.
+
+\subsection*{What changes}
+Dyson and McKay [1] give a graph on 27 vertices in which every choice fails. On 9 December 2026, Dyson [2] reported an upper bound of 52. Our computer-assisted argument would narrow the interval to
+
+\begin{equation*}
+\boxed{28\le N_6\le 42}.
+\end{equation*}
+
+Our calculation is self-contained. It leaves the exact threshold open. Finding a regular group of \emph{at least} six is a different question.
+
+\subsection*{Why look at eight?}
+There are 28 ways to pick six out of eight. In a room with no qualifying group, all 28 choices must fail together. We give each ordered group of eight a score. Averaging over the room forces a nonnegative result. Yet for every possible pattern of acquaintances that survives, the average over orderings and complements is negative. Both statements cannot hold.
+
+Draft for independent review. OpenAI Codex developed the argument for Theodor Eng{\o}y. The integer certificates and code are part of the proof. No claim of priority is made.
+
+\section{A score for eight people}
+Let $G$ be a counterexample on $n$ vertices. Flip a fair coin to decide whether to replace $G$ by its complement. Neither choice creates a regular six. Fix this choice until page 4. Sample eight distinct vertices in order, uniformly. The scores below have nonnegative expectations. Each is zero unless the first $r$ vertices, called the \emph{roots}, have a specified labelled graph.
+
+\subsection*{Squares with overlaps}
+Fix the ordered roots. Write $N=n-r$. Give each $k$-set $A$ of remaining vertices an integer $f(A)$ depending only on its induced graph with the roots, with $r+2k\le8$. Use the next $k$ vertices as $A$. Take the last $j$ of these followed by the next $k-j$ fresh vertices as $B_j$. The score is
+
+\begin{equation*}
+f(A)\sum_{j=0}^k\binom{k}{j}\binom{N-k}{k-j}f(B_j). \tag{1}
+\end{equation*}
+
+With the roots fixed, given the unordered $A$, $B_j$ is uniform over sets meeting it in $j$ vertices. Its coefficient counts exactly those sets. The mean of (1) given the roots alone is therefore $(\sum_A f(A))^2/\binom Nk$. The overlap terms include $B_k=A$.
+
+\subsection*{A quick example}
+Take six roots and $k=1$. Label each of the remaining $N$ people by which of the six they know. Give each label an integer weight $f$. For the next two people $x,y$, formula (1) becomes
+
+\begin{equation*}
+f(x)^2+(N-1)f(x)f(y).
+\end{equation*}
+
+The first term counts what happens when both choices are the same. The second counts the choices of distinct people. The average over ordered pairs of different people is the square of the sum of all $N$ weights divided by $N$. It cannot be negative, even if the individual weights have both signs.
+
+A certificate lists many such functions on one, two or three people. Every weight of a whole square is positive. We add two further terms that depend on graphs forced by a pair or triple of strangers.
+
+\section{What two strangers have in common}
+Take $t=2$ or $3$ roots. Score zero unless they are pairwise nonadjacent. Let $J$ be the graph induced by their common neighbours. It inherits the exclusion of every regular six. Three more exclusions suffice for an exhaustive list.
+
+\textbf{A cycle.} An induced four-cycle in $J$, together with two roots, would have degree four at every vertex.
+
+\textbf{A clique.} A five-clique in $J$ with one root would be a six-clique.
+
+\textbf{A triple.} When $t=3$, three independent vertices in $J$ with the three roots would give the regular complete bipartite graph $K_{3,3}$.
+
+\subsection*{Local scores}
+For each unlabelled type $H$ of order at most $7-t$, let $c_H(J)$ count the subsets inducing $H$, including the empty subset once. The supplied weights $w_H$ satisfy $\sum_H w_Hc_H(J)\ge0$ on the entire corresponding list. Using the first seven positions, score
+
+\begin{equation*}
+\sum_{k=0}^{7-t}\binom{n-t}{k}\mathbf 1_{\{A_k\subseteq J\}}\,w_{G[A_k]}, \tag{2}
+\end{equation*}
+
+where $A_k$ is the first $k$ vertices after the roots. Every $k$-set has the same probability of appearing. Thus the conditional mean is the local sum. Missing weights are zero.
+
+\subsection*{Why the enumeration covers every possibility}
+Start with the empty graph. Add one vertex in every way consistent with the exclusions. We may insist the new vertex has minimum degree in the child, breaking ties by least sum of neighbour degrees. Every allowed child has such a vertex. Deleting it leaves an allowed parent. One of the tested extensions therefore recovers the child up to a permutation.
+
+To test a forbidden regular graph with $s$ old vertices $S$ and one new vertex, its degree $d$ must satisfy $2e(S)=(s-1)d$. Every old degree in $S$ must be $d$ or $d-1$. Exactly those of degree $d-1$ must link to the new vertex. Test $d=2$ for $s=3$, $d=4$ for $s=4$, and every possible $d$ for $s=5$.
+
+\section{The finite contradiction}
+The enumerator discards duplicates only on matching adjacency bits after relabelling. The local counts for orders 0 through 16 are
+
+\begin{equation*}
+\begin{gathered}1,\ 1,\ 2,\ 4,\ 10,\ 27,\ 90,\ 362,\ 1753,\ 9392,\\
+48008,\ 175693,\ 272961,\ 64517,\ 1486,\ 26,\ 0.\end{gathered}
+\end{equation*}
+
+Absence at 16 rules out larger sizes by taking a subset. Both local checks pass, one on all 574,333 graphs and one on the 60 without an independent triple.
+
+\subsection*{Checking all patterns on eight vertices}
+At $n=42$, add the two local scores and 1,497 positively weighted squares. Of these, 634 use six roots and two other vertices. The rest use only the first seven positions.
+
+Of the $2^{21}$ labelled graphs on seven vertices, 2,026,870 avoid a regular six. They form 482 classes under relabelling and complementation. A seven-cycle and a swap of two consecutive labels generate all permutations.
+
+Take one representative per class. Join an eighth vertex in all 128 ways. This covers every candidate up to relabelling and complementation, since we can first put its initial seven vertices in representative form. Of the 61,696 extensions, 56,926 have no regular six. Repetitions do no harm.
+
+For each survivor, sum the score over $2\cdot 8!=80{,}640$ orderings and coin outcomes. The largest integer sum is below $-7\times10^{34}$. By symmetry the sample law is unchanged by each of these operations. Thus its mean must be strictly negative, contradicting the nonnegative expectation on pages 2 and 3.
+
+\subsection*{Reproduction and prior work}
+In the verify folder, run \texttt{cc -O3 -std=c11 enumerate.c -o enumerate} and then \texttt{python3 check.py} with GCC or Clang and Python 3.10 or later. README.md defines the integer tables. No solver or external graph library is required.
+
+[1] P. W. Dyson and B. D. McKay, \href{https://arxiv.org/abs/2604.08215}{arXiv:2604.08215}. ~ [2] P. W. Dyson, \href{https://arxiv.org/abs/2612.14762}{arXiv:2612.14762v1}. Related local enumerations and sums of squares for the at-least problem appear in [3] A. Freitas Ramos, D. Barros Hulak and R. J. G. B. de Queiroz, \href{https://hexagonmath.org/pdf/2612.00338v2}{Hexagon 2612.00338v2}.
+\end{document}

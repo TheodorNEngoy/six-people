@@ -1,0 +1,22 @@
+Prefixes. 482 classes. 2026870 labelled graphs.
+42 vertices. 61696 extensions. 56926 admissible. Largest sum -72358015184982168491189465379072000
+SHA256 of signed sums d826fab1f1e49f40d59ca37c5116f4057d243603a365e9ab599a7064f7ed990d
+ 0         1
+ 1         1
+ 2         2
+ 3         4
+ 4        10
+ 5        27
+ 6        90
+ 7       362
+ 8      1753
+ 9      9392
+10     48008
+11    175693
+12    272961
+13     64517
+14      1486
+15        26
+16         0
+Local check passed. 574333 pair graphs, 60 triple graphs. Lower margins [[19323707108837827231809982800, 0]]
+PASS. All integer inequalities verified.
