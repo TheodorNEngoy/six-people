@@ -40,4 +40,4 @@ The expected file fingerprint and case correspondence are in [identify.log](iden
 
 With no restriction on the first two arrivals, any choice of three extra guests has two with at most 12 core links each, after complementation if necessary. The core is self-complementary. Choose those two, ignoring all groups containing the third. The floor of 36 counts the groups formed by the chosen pair and the core, including groups containing just one member of the pair. The pair loop uses both edge values and every unordered pair of sparse masks with repetition whose individual counts sum to at most 36. It stops counting each candidate only after the current best is exceeded. A direct 28-vertex witness with a universal third guest realizes the bound.
 
-Here 46 counts groups in particular rooms. In the [main paper](../six.pdf) 42 is a proposed upper bound on the number of people needed to guarantee one group in every room.
+Here 46 counts groups in particular rooms. In the [main paper](../six.pdf) 39 is a proposed upper bound on the number of people needed to guarantee one group in every room.

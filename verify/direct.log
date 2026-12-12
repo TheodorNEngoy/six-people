@@ -1,0 +1,5 @@
+Upper bound on absolute intermediate sums in bits: 97
+Covered 268435456 labelled graphs in 6178 classes.
+Scored 422553600 outcomes in 5240 admissible classes.
+Largest sum -45376831429264563840 at graph 507.
+PASS. All global sums are negative.

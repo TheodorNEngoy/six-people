@@ -1,6 +1,7 @@
 Prefixes. 482 classes. 2026870 labelled graphs.
-42 vertices. 61696 extensions. 56926 admissible. Largest sum -72358015184982168491189465379072000
-SHA256 of signed sums d826fab1f1e49f40d59ca37c5116f4057d243603a365e9ab599a7064f7ed990d
+Eight-vertex cache. 5240 patterns.
+39 vertices. 61696 extensions. 56926 admissible. Largest sum -45376831429264563840
+SHA256 of signed sums 4110dd764caa52a405569ae64062a7a8ebd7b3eae2343f558425b5126dd57ab9
  0         1
  1         1
  2         2
@@ -18,5 +19,5 @@ SHA256 of signed sums d826fab1f1e49f40d59ca37c5116f4057d243603a365e9ab599a7064f7
 14      1486
 15        26
 16         0
-Local check passed. 574333 pair graphs, 60 triple graphs. Lower margins [[19323707108837827231809982800, 0]]
+Local check passed. 574333 pair graphs, 60 triple graphs. Lower margins [[350238026017640, 6814138560]]
 PASS. All integer inequalities verified.
