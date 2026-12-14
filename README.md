@@ -1,5 +1,7 @@
 # Are 39 people enough?
 
+> **14 December 2026.** A new [proof proposal for 36](36/README.md) uses samples of nine people. [Try the example](36/index.html) or [read the paper](36/six.pdf). The original proposal for 39 is preserved below.
+
 **Proposed result for independent review · 12 December 2026.** In every simple graph on 39 vertices one can choose six vertices so that each has the same number of neighbours among the other five. The six form a regular *induced* subgraph. Equivalently, N₆ ≤ 39.
 
 [Read the four-page proof](six.pdf) · [Read in a browser](six.html) · [Download the TeX source](six.tex) · [Open the project page](https://theodornengoy.github.io/six-people/)
